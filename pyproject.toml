@@ -1,0 +1,56 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "lucid-framework"
+version = "0.1.0"
+description = "A Python framework that tells you what to do next."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [
+    { name = "Sharik Shaikh", email = "shaikhsharik709@gmail.com" },
+]
+keywords = [
+    "framework", "dependency-injection", "config", "events",
+    "pipeline", "service-provider", "ioc", "convention",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Libraries :: Application Frameworks",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Typing :: Typed",
+]
+dependencies = [
+    "lucid-pipeline>=0.1.0",
+    "lucid-container>=0.1.0",
+    "lucid-config>=0.1.0",
+    "lucid-events>=0.1.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/sharik709/lucid-framework"
+Documentation = "https://github.com/sharik709/lucid-framework#readme"
+Repository = "https://github.com/sharik709/lucid-framework"
+Issues = "https://github.com/sharik709/lucid-framework/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/lucid"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+
+[tool.mypy]
+strict = true
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0", "pytest-asyncio>=0.21", "mypy>=1.0", "ruff>=0.1"]
